@@ -7,7 +7,7 @@ Feature: Registration journey
     So I can place an order online
 
     Background: Common steps
-        Given customer is on ecommerce portal signup page
+        Given customer is on ecommerce portal 'signup' page
 
 
     Scenario Outline: Customer registering to ecommerce portal

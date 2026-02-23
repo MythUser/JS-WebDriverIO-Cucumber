@@ -3,16 +3,19 @@ import { browser } from '@wdio/globals'
 import { faker } from '@faker-js/faker';
 import loginPage from '../pageobject/login.page';
 import registrationPage from '../pageobject/registration.page';
-import homePage from '../pageobject/home.page'; 
+import homePage from '../pageobject/home.page';
 
 
-Given('customer is on ecommerce portal signup page', async () => {
+Given('customer is on ecommerce portal {string} page', async (pageName) => {
     await loginPage.open('auth');
 
     await browser.getTitle();
     await expect(browser).toHaveUrl(expect.stringContaining("/auth"));
 
-    await loginPage.signUpHere();
+    if (pageName === 'signup') {
+        await loginPage.signUpHere();
+    }
+
 });
 
 When('customer enters registration details {string}', async (name) => {

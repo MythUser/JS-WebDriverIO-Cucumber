@@ -27,9 +27,9 @@ class LoginPage {
     }
 
 
-    async login(userName, password){
-        await this.emailInputElement.setValue(userName);
-        await this.passwordInputElement.setValue(password);
+    async login(){
+        await this.emailInputElement.setValue(process.env.USER_NAME);
+        await this.passwordInputElement.setValue(process.env.USER_PASSWORD);
         await this.loginButtonElement.click();
     }
 

@@ -1,15 +1,23 @@
-import {$} from '@wdio/globals';
-import {faker} from '@faker-js/faker';
+import { $ } from '@wdio/globals';
+
 
 
 class HomePage {
 
-    get shopProductsTextElement(){
+    get shopProductsTextElement() {
         return $('div > h1')
     }
 
-    get featuredProductSectionELement(){
+    get featuredProductSectionELement() {
         return $('div[data-testid="featured-section"]')
+    }
+
+    async addToCartByName(itemName) {
+        for (const item of itemName) {
+            let productElem = $(`[aria-label="Add ${item} to cart"]`);
+             await productElem.click();
+        }
+
     }
 
 
